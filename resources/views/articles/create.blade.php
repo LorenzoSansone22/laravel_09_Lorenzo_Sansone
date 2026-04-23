@@ -8,41 +8,46 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Blog 09</a>
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('homepage') }}">Home</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <x-navbar />
 
     <div class="container mt-5">
         <div class="row justify-content-center">
             <div class="col-12 col-md-6">
                 <h1 class="text-center">Crea un nuovo articolo</h1>
                 
-                <form action="{{ route('article.store') }}" method="POST" class="p-4 shadow border rounded">
+                @if ($errors->any())
+                    <div class="alert alert-danger mt-3">
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="{{ route('article.store') }}" method="POST" enctype="multipart/form-data" class="p-4 shadow border rounded mt-4">
                     @csrf
                     <div class="mb-3">
                         <label class="form-label">Titolo</label>
-                        <input type="text" name="title" class="form-control">
+                        <input type="text" name="title" class="form-control" value="{{ old('title') }}">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Sottotitolo</label>
-                        <input type="text" name="subtitle" class="form-control">
+                        <input type="text" name="subtitle" class="form-control" value="{{ old('subtitle') }}">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Immagine</label>
+                        <input type="file" name="img" class="form-control">
                     </div>
                     <div class="mb-3">
                         <label class="form-label">Testo dell'articolo</label>
-                        <textarea name="body" cols="30" rows="10" class="form-control"></textarea>
+                        <textarea name="body" cols="30" rows="10" class="form-control">{{ old('body') }}</textarea>
                     </div>
-                    <button type="submit" class="btn btn-dark">Salva Articolo</button>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button type="submit" class="btn btn-dark">Salva Articolo</button>
+                        <a href="{{ route('homepage') }}" class="text-secondary small text-decoration-none">Annulla</a>
+                    </div>
                 </form>
-
             </div>
         </div>
     </div>

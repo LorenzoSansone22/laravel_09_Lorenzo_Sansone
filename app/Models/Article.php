@@ -9,5 +9,5 @@ class Article extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['title', 'subtitle', 'body'];
+    protected $fillable = ['title', 'subtitle', 'body', 'img'];
 }
